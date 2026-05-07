@@ -1,0 +1,145 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #111827;
+  --card: #f3f4f6;
+  --muted: #374151;
+  --accent: #2563eb;
+  --focus: #111827;
+  --control-outline: #111827;
+  --track: #64748b;
+  --switch-off: #64748b;
+  --switch-on: #15803d;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page-header,
+.page-content {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.page-lead {
+  color: var(--muted);
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.hint {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.control {
+  margin-top: 12px;
+}
+
+.slider__track {
+  height: 8px;
+  background: var(--track);
+  border-radius: 999px;
+  position: relative;
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.slider__thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-0%, -50%);
+  cursor: grab;
+}
+
+.slider__thumb::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+}
+
+.value {
+  margin: 0;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.switch-row__label {
+  font-weight: 600;
+}
+
+.switch {
+  width: 52px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--switch-off);
+  position: relative;
+  flex: none;
+  cursor: pointer;
+}
+
+.switch__thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #ffffff;
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  transform: translateY(-50%);
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+}
+
+.switch[data-checked="true"] {
+  background: var(--switch-on);
+}
+.switch[data-checked="true"] .switch__thumb {
+  left: calc(100% - 28px);
+}
+
+.switch:focus-visible,
+.slider__thumb:focus-visible {
+  outline: 2px solid var(--control-outline);
+  outline-offset: 3px;
+}
+
+body.theme-dark {
+  --bg: #0b1220;
+  --text: #e5e7eb;
+  --card: #0f172a;
+  --muted: #cbd5e1;
+  --focus: #e5e7eb;
+  --control-outline: #e5e7eb;
+  --track: #94a3b8;
+  --switch-off: #94a3b8;
+  --switch-on: #22c55e;
+}
+

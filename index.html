@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practice-10 — ARIA Slider & Switch (WCAG 2.2)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Practice-10: Кастомні слайдери та перемикачі (WAI‑ARIA + WCAG 2.2)</h1>
+    </header>
+
+    <main class="page-content">
+      <!-- 1) Слайдер гучності 0–100 -->
+      <section class="card" aria-labelledby="volume-title">
+        <h2 id="volume-title">1) Слайдер гучності (0–100)</h2>
+        <p class="hint">
+          Клавіші: стрілки — крок 1, PageUp/PageDown — крок 10, Home/End — мін/макс. Значення
+          оголошується як відсоток.
+        </p>
+
+        <div class="control">
+          <div class="slider" data-slider="volume">
+            <div class="slider__track" data-slider-track>
+              <div
+                class="slider__thumb"
+                data-slider-thumb
+                role="slider"
+                tabindex="0"
+                aria-label="Гучність"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              ></div>
+            </div>
+            <p class="value" data-slider-value aria-live="polite">Поточне значення: <span>0%</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2) Слайдер дня тижня 1–7 з aria-valuetext -->
+      <section class="card" aria-labelledby="weekday-title">
+        <h2 id="weekday-title">2) Слайдер дня тижня (1–7)</h2>
+        <p class="hint">
+          Клавіші: стрілки — крок 1, PageUp/PageDown — швидка зміна, Home/End — мін/макс. Значення 1–7
+          оголошується як день тижня через <code>aria-valuetext</code> (не як число).
+        </p>
+
+        <div class="control">
+          <div class="slider" data-slider="weekday">
+            <div class="slider__track" data-slider-track>
+              <div
+                class="slider__thumb"
+                data-slider-thumb
+                role="slider"
+                tabindex="0"
+                aria-label="День тижня"
+                aria-valuemin="1"
+                aria-valuemax="7"
+                aria-valuenow="1"
+                aria-valuetext="Понеділок"
+              ></div>
+            </div>
+            <p class="value" data-slider-value aria-live="polite">Поточне значення: <span>Понеділок</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3) Перемикач темної теми -->
+      <section class="card" aria-labelledby="theme-title">
+        <h2 id="theme-title">3) Перемикач темної теми</h2>
+        <p class="hint">
+          Керування — Space/Enter.
+
+        <div class="control">
+          <div class="switch-row">
+            <span id="theme-switch-label" class="switch-row__label">Темна тема</span>
+            <div
+              class="switch"
+              data-switch="theme"
+              role="switch"
+              tabindex="0"
+              aria-checked="false"
+              aria-labelledby="theme-switch-label"
+              data-checked="false"
+            >
+              <span class="switch__thumb" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4) Група перемикачів налаштувань -->
+      <section class="card" aria-labelledby="settings-title">
+        <h2 id="settings-title">4) Група перемикачів налаштувань</h2>
+        <p class="hint">
+          
+        </p>
+
+        <div class="control settings" role="group" aria-labelledby="settings-label">
+          <h3 id="settings-label" class="settings__title">Налаштування</h3>
+          <p class="value" data-settings-status aria-live="polite"></p>
+
+          <div class="switch-row">
+            <span id="s-notifications-label" class="switch-row__label">Сповіщення</span>
+            <div
+              class="switch"
+              data-switch="notifications"
+              role="switch"
+              tabindex="0"
+              aria-checked="false"
+              aria-labelledby="s-notifications-label"
+              data-checked="false"
+            >
+              <span class="switch__thumb" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="switch-row">
+            <span id="s-sound-label" class="switch-row__label">Звук</span>
+            <div
+              class="switch"
+              data-switch="sound"
+              role="switch"
+              tabindex="0"
+              aria-checked="false"
+              aria-labelledby="s-sound-label"
+              data-checked="false"
+            >
+              <span class="switch__thumb" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="switch-row">
+            <span id="s-vibration-label" class="switch-row__label">Вібрація</span>
+            <div
+              class="switch"
+              data-switch="vibration"
+              role="switch"
+              tabindex="0"
+              aria-checked="false"
+              aria-labelledby="s-vibration-label"
+              data-checked="false"
+            >
+              <span class="switch__thumb" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
